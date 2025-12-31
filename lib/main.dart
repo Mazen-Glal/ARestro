@@ -1,6 +1,7 @@
 import 'package:arestro/core/utils/customs/assets.dart';
 import 'package:arestro/core/utils/customs/constants.dart';
 import 'package:arestro/core/utils/helpers/cache_helper.dart';
+import 'package:arestro/core/utils/helpers/dio_helper.dart';
 import 'package:arestro/core/utils/helpers/theme_helper.dart';
 import 'package:arestro/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await CacheHelper.initialCacheHelper();
+  DioHelper.initialDio();
   language = await CacheHelper.getData(key: "language") ?? Assets.english;
   ThemeData selectedTheme =
       ThemeHelper.isDarkMode ? ThemeHelper.darkTheme : ThemeHelper.lightTheme;

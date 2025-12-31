@@ -2,6 +2,7 @@ import 'package:arestro/core/utils/customs/assets.dart';
 import 'package:arestro/core/utils/customs/colors.dart';
 import 'package:arestro/core/utils/customs/styles.dart';
 import 'package:arestro/features/foods/representation/views/food_details_view.dart';
+import 'package:arestro/features/home/representation/views/professional_profile_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -73,6 +74,28 @@ class ListOfFoodItem extends StatelessWidget {
                   index == 0 ? Assets.food1 : Assets.food2,
                   height: index == 0 ? 133 : 130,
                   fit: index == 0 ? BoxFit.fitHeight : null,
+                ),
+              ),
+            ),
+            Positioned(
+              top: 10,
+              left: 10,
+              child: GestureDetector(
+                onTap: () {
+                  // Uses your provided endpoint sample `professional_id=17`.
+                  GoRouter.of(context).push('${ProfessionalProfileView.rn}/17');
+                },
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.green, width: 2),
+                    color: Colors.white,
+                  ),
+                  child: const CircleAvatar(
+                    radius: 18,
+                    backgroundImage: AssetImage(Assets.person),
+                  ),
                 ),
               ),
             ),

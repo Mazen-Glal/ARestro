@@ -10,6 +10,7 @@ import 'package:arestro/features/auth/presentation/views/reset_password_view.dar
 import 'package:arestro/features/foods/representation/views/food_details_view.dart';
 import 'package:arestro/features/history/representation/views/history_view.dart';
 import 'package:arestro/features/home/representation/views/home_view.dart';
+import 'package:arestro/features/home/representation/views/professional_profile_view.dart';
 import 'package:arestro/features/order/representation/views/order_details_view.dart';
 import 'package:arestro/features/order/representation/views/thank_you_view.dart';
 import 'package:arestro/features/profile/representation/views/profile_view.dart';
@@ -22,7 +23,7 @@ import 'package:arestro/features/search/representation/views/search_view.dart';
 import 'package:arestro/features/settings/representation/views/settings_view.dart';
 import 'package:go_router/go_router.dart';
 class RouteHelper {
-  static late String path;
+  static String path = AuthView.rn;
   static final _router = GoRouter(
     initialLocation: path,
     routes: [
@@ -94,12 +95,17 @@ class RouteHelper {
         path: HistoryView.rn,
         builder: (context, state) => const HistoryView(),
       ),
+      GoRoute(
+        path: '${ProfessionalProfileView.rn}/:professionalId',
+        builder: (context, state) => ProfessionalProfileView(
+          professionalId: int.tryParse(state.pathParameters['professionalId'] ?? '') ?? 0,
+        ),
+      ),
     ],
   );
 
   static GoRouter get getRouter {
     // path = SplashView.rn;
-    path = AuthView.rn;
     return _router;
   }
 }
