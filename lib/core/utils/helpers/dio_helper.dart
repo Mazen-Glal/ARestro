@@ -1,10 +1,11 @@
 import 'package:dio/dio.dart';
+import 'package:arestro/core/utils/customs/api_constants.dart';
 class DioHelper{
   static late Dio dio;
   static void initialDio(){
     dio = Dio(
       BaseOptions(
-        baseUrl: '',
+        baseUrl: ApiConstants.baseUrl,
         receiveDataWhenStatusError: true,
         contentType: Headers.formUrlEncodedContentType,
         headers: {
